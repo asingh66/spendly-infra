@@ -78,3 +78,22 @@ resource "google_artifact_registry_repository_iam_member" "ci_writer" {
 
   member = "serviceAccount:${google_service_account.github["ci"].email}"
 }
+
+resource "google_project_iam_custom_role" "terraform_state_lister" {
+  project     = var.project_id
+  role_id     = "terraformStateLister"
+  title       = "Terraform State Lister"
+  description = "Allows Terraform workspace discovery"
+
+  permissions = [
+    "storage.objects.list"
+  ]
+}
+
+resource "google_storage_bucket_iam_member" "infra_state_lister" {
+  bucket = var.state_bucket
+
+  role = google_project_iam_custom_role.terraform_state_lister.name
+
+  member = "serviceAccount:${google_service_account.github["infra"].email}"
+}
