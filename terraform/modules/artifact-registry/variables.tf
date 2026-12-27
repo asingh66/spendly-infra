@@ -7,7 +7,7 @@ variable "region" {
 }
 
 variable "repository_id" {
-  type = string
+  type        = string
   description = "The ID of the Artifact Registry repository"
 }
 
