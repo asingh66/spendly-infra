@@ -1,0 +1,7 @@
+# Copy this file to terraform.tfvars and fill in your values
+# DO NOT commit terraform.tfvars to git (see .gitignore)
+
+project_id = "ai-lab-509305"
+region     = "us-east4"
+environment = "dev"
+app_name   = "spendly"
