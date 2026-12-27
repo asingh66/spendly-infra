@@ -1,0 +1,40 @@
+
+name: Test GCP Authentication
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  authenticate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to GCP
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Setup Google Cloud CLI
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Verify authenticated identity
+        run: gcloud auth list
+
+      - name: List GKE clusters
+        run: |
+          gcloud container clusters list \
+            --project="${{ vars.GCP_PROJECT_ID }}"
+
+      - name: List Artifact Registry repositories
+        run: |
+          gcloud artifacts repositories list \
+            --project="${{ vars.GCP_PROJECT_ID }}" \
+            --location="${{ vars.GCP_REGION }}"
